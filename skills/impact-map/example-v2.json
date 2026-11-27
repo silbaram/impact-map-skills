@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "name": "Example Studio",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "groups": [
+    {
+      "id": "authoring",
+      "name": "Authoring"
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "editor",
+      "name": "Scene Editor",
+      "zone": "authoring",
+      "weight": 2,
+      "note": "Edits and previews the scene.",
+      "source": "src/editor.ts#L10-L20"
+    },
+    {
+      "id": "engine",
+      "name": "Game Runtime",
+      "zone": "runtime",
+      "weight": 3,
+      "note": "Runs the published scene.",
+      "source": "src/runtime.ts"
+    }
+  ],
+  "links": [
+    {
+      "from": "editor",
+      "to": "engine",
+      "note": "Starts a game preview.",
+      "source": "src/editor.ts#L15-L20"
+    }
+  ],
+  "views": [
+    {
+      "id": "preview",
+      "name": "Preview scene",
+      "links": [
+        "editor:engine"
+      ]
+    }
+  ]
+}

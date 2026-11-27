@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "Import test project",
+  "revision": "0123456789abcdef0123456789abcdef01234567",
+  "nodes": [
+    {
+      "id": "portal",
+      "name": "Customer Portal",
+      "zone": "Web",
+      "weight": 2,
+      "note": "Submits requests to the customer service.",
+      "source": "src/portal/submit.ts#L10-L19"
+    },
+    {
+      "id": "requests",
+      "name": "Request Service",
+      "zone": "Services",
+      "weight": 3,
+      "note": "Handles incoming requests and stores their status.",
+      "source": "src/requests/service.ts#L20-L33"
+    },
+    {
+      "id": "database",
+      "name": "Request Database",
+      "zone": "Data",
+      "weight": 1,
+      "note": "Persists request status.",
+      "source": "db/schema.sql"
+    },
+    {
+      "id": "mailer",
+      "name": "Email Gateway",
+      "zone": "External",
+      "weight": 1,
+      "note": "Delivers confirmation email.",
+      "source": "src/requests/mail.ts#L12-L18"
+    }
+  ],
+  "links": [
+    {
+      "from": "portal",
+      "to": "requests",
+      "note": "Submits a new request.",
+      "source": "src/portal/submit.ts#L10-L19"
+    },
+    {
+      "from": "requests",
+      "to": "database",
+      "note": "Writes request details.",
+      "source": "src/requests/service.ts#L20-L33"
+    },
+    {
+      "from": "requests",
+      "to": "mailer",
+      "note": "Sends confirmation after saving.",
+      "source": "src/requests/mail.ts#L12-L18"
+    }
+  ]
+}

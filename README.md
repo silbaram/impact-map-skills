@@ -4,7 +4,7 @@ Generate an evidence-backed architecture map from a local Git checkout for impor
 
 ## 1. Install in your project
 
-Open a terminal in the project **you want to map**. You need Git and Node.js 24. Run the command for your agent:
+Open a terminal in the local Git checkout **you want to map**. If you only have a GitHub URL, clone that repository and open the cloned folder first. A URL or downloaded ZIP alone is not enough to check evidence against a commit. You need Git and Node.js 24. Run the command for your agent:
 
 | Agent | macOS / Linux |
 | --- | --- |
@@ -17,7 +17,7 @@ In Windows PowerShell, use `npx.cmd` instead of `npx`. No ZIP or manual path set
 
 Open the same project in your coding agent. Start a new session if the skill is not listed. Then ask:
 
-> Use the impact-map skill to map this project's current Git commit. Validate the JSON and tell me the file path. Do not edit source code, commit, or upload anything.
+> Use the impact-map skill to map this project's current Git commit. Review each workflow against the code from trigger to actual result, validate the JSON, and tell me the file path. Do not edit source code, commit, or upload anything.
 
 ## 3. Open the generated map
 

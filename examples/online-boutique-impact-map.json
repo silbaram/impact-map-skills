@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "name": "Online Boutique",
+  "revision": "5b608cb1dfe317d05e4f1bb8c99b7618452fde87",
+  "nodes": [
+    {
+      "id": "frontend",
+      "name": "Storefront",
+      "zone": "Web",
+      "note": "Renders the cart and calculates the total shown to the shopper.",
+      "source": "src/frontend/handlers.go#L271-L312",
+      "weight": 3
+    },
+    {
+      "id": "shipping",
+      "name": "Shipping",
+      "zone": "Services",
+      "note": "Returns a shipping quote based on the items in the request.",
+      "source": "src/shippingservice/quote.go#L33-L38",
+      "weight": 2
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "zone": "Services",
+      "note": "Combines the quote with item costs and sends the total to Payment.",
+      "source": "src/checkoutservice/main.go#L238-L252",
+      "weight": 3
+    },
+    {
+      "id": "cart",
+      "name": "Cart",
+      "zone": "Services",
+      "note": "Reads and maintains saved cart items.",
+      "source": "src/cartservice/src/cartstore/RedisCartStore.cs",
+      "weight": 2
+    },
+    {
+      "id": "payment",
+      "name": "Payment",
+      "zone": "Services",
+      "note": "Handles the charge request in this sample. No external payment provider is shown.",
+      "source": "src/paymentservice/charge.js",
+      "weight": 2
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "zone": "Data",
+      "note": "Stores Cart data; not called directly by Shipping.",
+      "source": "src/cartservice/src/cartstore/RedisCartStore.cs",
+      "weight": 1
+    }
+  ],
+  "links": [
+    {
+      "from": "frontend",
+      "to": "shipping",
+      "note": "Storefront requests a shipping quote for the cart display.",
+      "source": "src/frontend/rpc.go#L87-L100"
+    },
+    {
+      "from": "frontend",
+      "to": "checkout",
+      "note": "Storefront submits an order to Checkout.",
+      "source": "src/frontend/handlers.go"
+    },
+    {
+      "from": "frontend",
+      "to": "cart",
+      "note": "Storefront reads the cart.",
+      "source": "src/frontend/rpc.go"
+    },
+    {
+      "from": "checkout",
+      "to": "shipping",
+      "note": "Checkout requests its own shipping quote.",
+      "source": "src/checkoutservice/main.go"
+    },
+    {
+      "from": "checkout",
+      "to": "cart",
+      "note": "Checkout reads cart items.",
+      "source": "src/checkoutservice/main.go"
+    },
+    {
+      "from": "checkout",
+      "to": "payment",
+      "note": "Checkout sends the amount to charge to Payment.",
+      "source": "src/checkoutservice/main.go#L238-L252"
+    },
+    {
+      "from": "cart",
+      "to": "redis",
+      "note": "Cart uses Redis to persist cart data.",
+      "source": "src/cartservice/src/cartstore/RedisCartStore.cs"
+    }
+  ]
+}
